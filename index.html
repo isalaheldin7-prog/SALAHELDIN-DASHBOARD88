@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trading Terminal - Summary</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+  --bg:#020617; --card:#0f172a; --accent:#22c55e; --danger:#ef4444;
+  --info:#38bdf8; --text:#f1f5f9; --muted:#64748b;
+}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);overflow-x:hidden;}
+.sidebar{position:fixed;top:0;left:-260px;width:260px;height:100%;background:#020617;border-right:1px solid #1e293b;padding:20px;transition:.3s;z-index:1000;}
+.sidebar.active{left:0;}
+.sidebar h3{color:var(--info);}
+.sidebar a{display:block;color:#e5e7eb;text-decoration:none;padding:10px;border-radius:6px;margin:4px 0;}
+.sidebar a:hover{background:#1e293b;}
+.menu-btn{position:fixed;top:15px;left:15px;background:#1e293b;border:none;color:white;padding:10px;border-radius:6px;cursor:pointer;z-index:1100;}
+.main{padding:20px;margin-left:0;transition:.3s;}
+.card{background:var(--card);padding:15px;border-radius:10px;border:1px solid #1e293b;margin-bottom:20px;}
+h2{color:var(--info);margin-top:0;}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.stat{background:#1e293b;padding:10px;border-radius:6px;text-align:center;}
+.stat small{color:var(--muted);display:block;}
+input,select,textarea{background:#020617;border:1px solid #334155;color:white;padding:10px;border-radius:6px;width:100%;}
+textarea{resize:none}
+button{background:var(--accent);border:none;padding:12px;border-radius:6px;font-weight:bold;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+<div class="sidebar" id="sidebar">
+<h3>Menu</h3>
+<a href="index.html">Summary</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="chart.html">Equity Curve</a>
+<a href="add.html">Add Trade</a>
+<a href="log.html">Trade Log</a>
+<a href="calendar.html">Calendar</a>
+<a href="settings.html">Settings</a>
+</div>
+
+<div class="main" id="main">
+<div class="card" id="summary">
+<h2>Summary</h2>
+<div class="grid5" id="summaryBox"></div>
+</div>
+</div>
+
+<script>
+let trades=JSON.parse(localStorage.getItem("trades"))||[];
+
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("active");}
+
+function renderSummary(){
+  let cap=10000;
+  let bal=cap; trades.forEach(t=>bal+=t.pl);
+  let summaryBox=document.getElementById("summaryBox");
+  summaryBox.innerHTML=`
+  <div class="stat"><small>Equity</small><b>${((bal/cap)*100).toFixed(2)}%</b></div>
+  <div class="stat"><small>Trades</small><b>${trades.length}</b></div>`;
+}
+
+renderSummary();
+</script>
+</body>
+</html>
